@@ -44,6 +44,25 @@
             ccw-binding = <&kp C_VOL_DN>;
         };
 
+        // One wheel step per encoder click: 100 * 10 ms / 1000 = 1
+        wheel_msc: wheel_msc {
+            compatible = "zmk,behavior-input-two-axis";
+            #binding-cells = <1>;
+            x-input-code = <INPUT_REL_HWHEEL>;
+            y-input-code = <INPUT_REL_WHEEL>;
+            trigger-period-ms = <10>;
+            time-to-max-speed-ms = <0>;
+            acceleration-exponent = <0>;
+        };
+
+        rsr_scroll: rsr_scroll {
+            compatible = "zmk,behavior-runtime-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            tap-ms = <15>;
+            cw-binding = <&wheel_msc MOVE_Y(-100)>;  // clockwise: scroll down
+            ccw-binding = <&wheel_msc MOVE_Y(100)>;  // counter-clockwise: scroll up
+        };
+
         ltq: ltq {
             compatible = "zmk,behavior-hold-tap";
             label = "LTQ";
@@ -53,6 +72,11 @@
             tapping-term-ms = <200>;
             quick-tap-ms = <180>;
         };
+    };
+
+    wheel_msc_listener: wheel_msc_listener {
+        compatible = "zmk,input-listener";
+        device = <&wheel_msc>;
     };
 
     combos {
@@ -78,7 +102,7 @@
             >;
 
             label = "layer0";
-            sensor-bindings = <&rsr_vol>;
+            sensor-bindings = <&rsr_scroll>;
         };
 
         layer_1 {
