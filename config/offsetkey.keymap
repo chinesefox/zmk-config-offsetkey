@@ -55,6 +55,17 @@
             acceleration-exponent = <0>;
         };
 
+        // Left five-way switch: one step per 50 ms held (20 * 50 ms / 1000 = 1)
+        switch_msc: switch_msc {
+            compatible = "zmk,behavior-input-two-axis";
+            #binding-cells = <1>;
+            x-input-code = <INPUT_REL_HWHEEL>;
+            y-input-code = <INPUT_REL_WHEEL>;
+            trigger-period-ms = <50>;
+            time-to-max-speed-ms = <0>;
+            acceleration-exponent = <0>;
+        };
+
         rsr_scroll: rsr_scroll {
             compatible = "zmk,behavior-runtime-sensor-rotate";
             #sensor-binding-cells = <0>;
@@ -79,6 +90,11 @@
         device = <&wheel_msc>;
     };
 
+    switch_msc_listener: switch_msc_listener {
+        compatible = "zmk,input-listener";
+        device = <&switch_msc>;
+    };
+
     combos {
         compatible = "zmk,combos";
 
@@ -98,7 +114,7 @@
  &kp CAPS      &kp A           &kp S            &kp D           &kp F      &kp G                  &kp H      &kp J      &kp K          &kp L    &kp SEMI   &kp APOS   &kp ENTER     &rgb_ug RGB_OFF                  &kp G
  &kp LSHFT     &kp Z           &kp X            &kp C           &kp V      &kp B                  &kp N      &kp M      &kp COMMA      &kp DOT  &kp FSLH   &kp RSHFT  &kp UP_ARROW  &kp DELETE                       &kp B
  &kp LCTRL     &kp LEFT_GUI    &kp LEFT_ALT     &mo 1                      &kp SPACE                         &kp SPACE  &kp RIGHT_ALT  &mo 2    &kp RCTRL  &kp LEFT   &kp DOWN      &kp RIGHT                        &kp SPACE
- &kp UP_ARROW  &kp LEFT_ARROW  &kp RIGHT_ARROW  &kp DOWN_ARROW  &kp ENTER  &kp SPACE              &mkp LCLK  &mkp LCLK  &mkp RCLK      &none
+ &switch_msc MOVE_Y(20)  &switch_msc MOVE_X(-20)  &switch_msc MOVE_X(20)  &switch_msc MOVE_Y(-20)  &mkp LCLK  &kp SPACE              &mkp LCLK  &mkp LCLK  &mkp RCLK      &none
             >;
 
             label = "layer0";
